@@ -1,0 +1,29 @@
+{
+  "$comment": "Protected paths: a change to any of these is blocked unless the branch's plan lists the area id under '## Protected paths needed'. UPDATE: add your project's protected areas.",
+  "areas": [
+    {
+      "id": "ci-workflows",
+      "reason": "CI, deploys and the checks every PR relies on.",
+      "paths": [".github/workflows/**"]
+    },
+    {
+      "id": "claude-hooks",
+      "reason": "The hooks that enforce these guardrails, how they are wired, and this list.",
+      "paths": [".claude/hooks/**", ".claude/settings.json", ".claude/protected-paths.json"]
+    }
+  ],
+  "dependencyChanges": {
+    "id": "dependencies",
+    "reason": "Adding, removing or re-pinning packages.",
+    "files": ["package.json", "**/package.json"],
+    "fields": [
+      "dependencies",
+      "devDependencies",
+      "peerDependencies",
+      "optionalDependencies",
+      "overrides",
+      "workspaces",
+      "engines"
+    ]
+  }
+}
